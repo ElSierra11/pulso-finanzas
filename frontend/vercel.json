@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://pulso-api.onrender.com/api/:path*"
+      "destination": "https://pulso-api-1dnd.onrender.com/api/:path*"
     },
     {
       "source": "/((?!api/|assets/|sw\\.js|manifest\\.webmanifest|icon.*\\.png|apple-touch-icon\\.png|icon\\.svg).*)",
