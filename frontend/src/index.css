@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+:root {
+  --bg-app: #090A12;
+  --bg-card: #12131F;
+  --bg-elevated: #1B1D2E;
+  --border-subtle: #272A40;
+  --text-primary: #F4F5FB;
+  --text-muted: #A0A4BA;
+  --brand: #A78BFA;
+  --income: #34D399;
+  --vault: #22D3EE;
+  --danger: #FB7185;
+  --warning: #FBBF24;
+  --info: #60A5FA;
+
+  --btn-primary: #7C3AED;
+  --btn-primary-hover: #6D28D9;
+  --btn-primary-text: #FFFFFF;
+  --balance-gradient: linear-gradient(135deg, #7C3AED, #2563EB);
+  --balance-shadow: 0 12px 40px rgb(124 58 237 / 0.35);
+  --toast-bg: var(--bg-elevated);
+
+  --ease-aurora: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg-app: #F7F7FC;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #EFEFF8;
+  --border-subtle: #E3E3F0;
+  --text-primary: #14152A;
+  --text-muted: #52566E;
+  --brand: #6D28D9;
+  --income: #047857;
+  --vault: #0E7490;
+  --danger: #BE123C;
+  --warning: #92400E;
+  --info: #1D4ED8;
+
+  --balance-shadow: 0 12px 32px rgb(124 58 237 / 0.22);
+  --toast-bg: var(--bg-card);
+
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-app: var(--bg-app);
+  --color-card: var(--bg-card);
+  --color-elevated: var(--bg-elevated);
+  --color-subtle: var(--border-subtle);
+  --color-primary: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-brand: var(--brand);
+  --color-income: var(--income);
+  --color-vault: var(--vault);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  overflow-x: clip;
+  min-height: 100%;
+}
+
+.money {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Primary button: #7C3AED background and white text in both modes */
+.btn-primary {
+  background-color: var(--btn-primary);
+  color: var(--btn-primary-text);
+  transition: background-color 150ms var(--ease-aurora), transform 150ms var(--ease-aurora), opacity 150ms var(--ease-aurora);
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--btn-primary-hover);
+}
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Exclusive balance hero card gradient and shadow */
+.balance-hero-card {
+  background: var(--balance-gradient);
+  color: var(--btn-primary-text);
+  box-shadow: var(--balance-shadow);
+}
+
+/* Toast surface */
+.toast-surface {
+  background-color: var(--toast-bg);
+  color: var(--text-primary);
+}
+
+/* Aurora transitions */
+.aurora-hover {
+  transition: background-color 150ms var(--ease-aurora), border-color 150ms var(--ease-aurora), color 150ms var(--ease-aurora), transform 150ms var(--ease-aurora);
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastProgress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.animate-modal {
+  animation: modalEnter 300ms var(--ease-aurora) both;
+}
+
+.animate-toast {
+  animation: toastEnter 300ms var(--ease-aurora) both;
+}
+
+.animate-toast-bar {
+  transform-origin: left center;
+  animation: toastProgress linear forwards;
+}
+
+/* Safe area helpers for mobile notches/home indicator */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.mb-safe {
+  margin-bottom: env(safe-area-inset-bottom);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

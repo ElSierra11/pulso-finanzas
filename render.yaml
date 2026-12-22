@@ -1,0 +1,37 @@
+databases:
+  - name: pulso-db
+    databaseName: pulso
+    user: pulso_user
+    plan: free
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: pulso-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: "bash build.sh"
+    startCommand: "gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60"
+    healthCheckPath: /api/v1/health/
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pulso-db
+          property: connectionString
+      - key: JWT_COOKIE_SECURE
+        value: "True"
+      - key: JWT_COOKIE_SAMESITE
+        value: "Lax"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: "localhost,127.0.0.1"
+      - key: CORS_ALLOWED_ORIGINS
+        value: "https://TU-PROYECTO.vercel.app"
+      - key: CSRF_TRUSTED_ORIGINS
+        value: "https://TU-PROYECTO.vercel.app"
