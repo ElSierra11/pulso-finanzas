@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/api/:path*/",
+      "destination": "https://pulso-api-1dnd.onrender.com/api/:path*/"
+    },
+    {
       "source": "/api/:path*",
       "destination": "https://pulso-api-1dnd.onrender.com/api/:path*"
     },
