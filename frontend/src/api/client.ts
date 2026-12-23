@@ -150,7 +150,25 @@ async function apiFetch<T>(
   }
 
   const text = await res.text()
-  const parsed = text ? JSON.parse(text) : {}
+  let parsed: Record<string, unknown> = {}
+  if (text) {
+    try {
+      parsed = JSON.parse(text)
+    } catch {
+      if (res.status === 502 || res.status === 503 || res.status === 504) {
+        throw new ApiError(
+          res.status,
+          {},
+          'El servidor en Render está despertando. Espera 20–30 segundos e intenta nuevamente.',
+        )
+      }
+      throw new ApiError(
+        res.status,
+        {},
+        `Respuesta inesperada del servidor (HTTP ${res.status}).`,
+      )
+    }
+  }
 
   if (!res.ok) {
     throw new ApiError(
